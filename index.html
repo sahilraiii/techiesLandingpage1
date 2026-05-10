@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techies Technologies — Enterprise Technology for the GCC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --white: #FFFFFF;
+  --off: #F6F9FD;
+  --light: #EDF2FB;
+  --mid-gray: #D0DAF0;
+  --navy: #0B1D3A;
+  --navy-mid: #163057;
+  --blue: #1B54B0;
+  --blue-b: #2563EB;
+  --blue-l: #EBF2FF;
+  --blue-m: #DBEAFE;
+  --t1: #0B1D3A;
+  --t2: #3D5478;
+  --t3: #7A93B8;
+  --bd: #E0E9F7;
+  --bd-b: rgba(27,84,176,0.14);
+  --sh1: 0 1px 4px rgba(11,31,58,0.05), 0 4px 16px rgba(11,31,58,0.04);
+  --sh2: 0 4px 20px rgba(11,31,58,0.08), 0 12px 40px rgba(11,31,58,0.05);
+  --sh3: 0 8px 40px rgba(11,31,58,0.12), 0 24px 80px rgba(11,31,58,0.07);
+  --f: 'Montserrat', sans-serif;
+  --r: 4px;
+  --rl: 8px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--f); background: var(--white); color: var(--t1); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 60px; height: 72px;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--bd); transition: box-shadow 0.3s;
+}
+nav.s { box-shadow: var(--sh1); }
+.logo { font-size: 17px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); text-decoration: none; }
+.logo b { color: var(--blue); font-weight: 800; }
+.nl { display: flex; gap: 36px; list-style: none; }
+.nl a { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t2); text-decoration: none; transition: color 0.2s; }
+.nl a:hover { color: var(--navy); }
+.nc { font-family: var(--f); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: var(--blue); border: none; padding: 12px 28px; cursor: pointer; border-radius: var(--r); transition: background 0.2s, transform 0.15s, box-shadow 0.2s; text-decoration: none; display: inline-block; }
+.nc:hover { background: var(--navy); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(27,84,176,0.28); }
+
+/* HERO */
+#hero {
+  min-height: 100vh; padding: 140px 60px 100px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  position: relative; overflow: hidden; background: var(--white);
+}
+.hero-bg {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 52%;
+  background: var(--blue-l);
+  clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+  z-index: 0; overflow: hidden;
+}
+.hero-bg svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.06; }
+.hl { position: relative; z-index: 2; }
+.hr { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; }
+.hbadge {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px;
+  padding: 6px 14px; background: var(--blue-m); border: 1px solid var(--bd-b);
+  border-radius: 100px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue);
+}
+.bdot { width: 5px; height: 5px; background: var(--blue-b); border-radius: 50%; animation: p 2.5s ease-in-out infinite; }
+@keyframes p { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.35;transform:scale(0.55)} }
+.hh { font-size: clamp(38px,4.5vw,62px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; color: var(--navy); margin-bottom: 24px; }
+.hh em { font-style: normal; color: var(--blue); }
+.hs { font-size: 15.5px; font-weight: 400; line-height: 1.8; color: var(--t2); max-width: 450px; margin-bottom: 44px; }
+.hbtns { display: flex; gap: 14px; flex-wrap: wrap; }
+.bp { font-family: var(--f); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: var(--blue); border: none; padding: 16px 36px; cursor: pointer; border-radius: var(--r); transition: background 0.2s, transform 0.15s, box-shadow 0.2s; text-decoration: none; display: inline-block; }
+.bp:hover { background: var(--navy); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(27,84,176,0.28); }
+.bo { font-family: var(--f); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: transparent; border: 1.5px solid var(--mid-gray); padding: 16px 36px; cursor: pointer; border-radius: var(--r); transition: border-color 0.2s, background 0.2s; text-decoration: none; display: inline-block; }
+.bo:hover { border-color: var(--navy); background: var(--off); }
+.htrust { margin-top: 48px; display: flex; align-items: center; gap: 18px; }
+.htl { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t3); }
+.htdiv { width: 1px; height: 22px; background: var(--bd); }
+.htstats { display: flex; gap: 26px; }
+.htsn { font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+.htsn span { color: var(--blue); }
+.htsl { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t3); margin-top: 1px; }
+
+/* HERO DASHBOARD */
+.hdb { width: 100%; max-width: 520px; background: var(--white); border-radius: var(--rl); box-shadow: var(--sh3); border: 1px solid var(--bd); overflow: hidden; }
+.dbtop { background: var(--navy); padding: 13px 20px; display: flex; align-items: center; gap: 12px; }
+.wdots { display: flex; gap: 6px; }
+.wd { width: 8px; height: 8px; border-radius: 50%; }
+.dtabs { display: flex; margin-left: 14px; }
+.dtab { font-size: 9px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.35); padding: 5px 12px; border-radius: 3px; }
+.dtab.on { background: rgba(255,255,255,0.11); color: rgba(255,255,255,0.9); }
+.dstatus { margin-left: auto; display: flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4ADE80; }
+.dsdot { width: 5px; height: 5px; background: #4ADE80; border-radius: 50%; animation: p 2s ease-in-out infinite; }
+.dbb { padding: 18px; }
+.dbm { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 14px; }
+.dm { background: var(--off); border: 1px solid var(--bd); border-radius: var(--r); padding: 13px; }
+.dml { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t3); margin-bottom: 6px; }
+.dmv { font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1; }
+.dmg { font-size: 9px; font-weight: 700; color: #16A34A; margin-top: 3px; }
+.dch { background: var(--off); border: 1px solid var(--bd); border-radius: var(--r); padding: 13px 14px; margin-bottom: 12px; }
+.dchl { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t3); margin-bottom: 10px; }
+.bars { display: flex; align-items: flex-end; gap: 5px; height: 56px; }
+.bar { flex: 1; background: var(--blue-l); border-radius: 2px 2px 0 0; border-bottom: 2px solid rgba(27,84,176,0.2); }
+.bar.hi { background: var(--blue); border-bottom-color: var(--navy); }
+.dfl { display: flex; align-items: center; gap: 5px; }
+.dfn { flex: 1; background: var(--blue-l); border: 1px solid var(--bd-b); border-radius: var(--r); padding: 7px 5px; text-align: center; font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+.dfa { font-size: 11px; color: var(--t3); flex-shrink: 0; }
+
+/* Hero floats */
+.hf { position: absolute; background: var(--white); border: 1px solid var(--bd); border-radius: var(--rl); padding: 13px 16px; box-shadow: var(--sh2); }
+.hf1 { top: -14px; right: -18px; width: 162px; animation: fa 4s ease-in-out infinite; }
+.hf2 { bottom: -10px; left: -14px; width: 182px; animation: fb 5s ease-in-out infinite; }
+@keyframes fa { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+@keyframes fb { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+.hfl { font-size: 8px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t3); margin-bottom: 5px; }
+.hfv { font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+.hfs { font-size: 9px; color: var(--t3); margin-top: 2px; }
+.hfbar { height: 2px; background: var(--blue); border-radius: 1px; margin-top: 8px; }
+.hflive { display: inline-flex; align-items: center; gap: 5px; font-size: 8.5px; font-weight: 700; color: #16A34A; margin-top: 8px; }
+.hfld { width: 5px; height: 5px; background: #16A34A; border-radius: 50%; animation: p 2s ease-in-out infinite; }
+
+/* STATS */
+.stats { background: var(--navy); padding: 44px 60px; display: grid; grid-template-columns: repeat(4,1fr); }
+.si { padding: 0 40px; border-right: 1px solid rgba(255,255,255,0.09); text-align: center; }
+.si:first-child { padding-left: 0; }
+.si:last-child { border-right: none; }
+.sn { font-size: 44px; font-weight: 800; color: var(--white); letter-spacing: -0.03em; line-height: 1; }
+.sn span { color: #60A5FA; }
+.sl { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 8px; }
+
+/* SHOWCASE */
+#sc { background: var(--off); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); overflow: hidden; }
+.sclbl { text-align: center; padding: 40px 60px 26px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--t3); }
+.sct { display: flex; gap: 14px; animation: scl 40s linear infinite; width: max-content; padding: 0 14px 38px; }
+.sct:hover { animation-play-state: paused; }
+@keyframes scl { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.scc { width: 274px; height: 162px; background: var(--white); border: 1px solid var(--bd); border-radius: var(--rl); flex-shrink: 0; padding: 17px; transition: box-shadow 0.3s, border-color 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+.scc:hover { box-shadow: var(--sh2); border-color: var(--bd-b); }
+.scn { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.sct2 { font-size: 13px; font-weight: 700; color: var(--navy); margin-top: 3px; }
+.scbars { display: flex; align-items: flex-end; gap: 4px; height: 34px; }
+.scb { flex: 1; background: var(--blue-l); border-radius: 2px 2px 0 0; border-bottom: 2px solid var(--blue); }
+.scnodes { display: flex; flex-wrap: wrap; gap: 5px; }
+.scnode { font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--bd-b); color: var(--blue); background: var(--blue-l); border-radius: 100px; }
+
+/* SECTION BASE */
+section { padding: 110px 60px; }
+.stag { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 15px; display: block; }
+.sh { font-size: clamp(30px,3.5vw,48px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; color: var(--navy); margin-bottom: 18px; }
+.ss { font-size: 14.5px; font-weight: 400; line-height: 1.8; color: var(--t2); max-width: 520px; }
+
+/* SERVICES */
+#sv { background: var(--white); }
+.svi { display: flex; gap: 80px; align-items: flex-start; margin-bottom: 60px; }
+.svi-l { flex: 1; }
+.svi-r { flex: 1; display: flex; align-items: flex-end; padding-bottom: 2px; }
+.svi-r p { font-size: 14px; line-height: 1.8; color: var(--t2); }
+.svg { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+.svc {
+  background: var(--white); border: 1.5px solid var(--bd); border-radius: var(--rl);
+  padding: 38px; position: relative; overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s; cursor: default;
+}
+.svc:hover { border-color: var(--blue); box-shadow: var(--sh2); transform: translateY(-3px); }
+.svc::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.svc:hover::before { transform: scaleX(1); }
+.svcnum { position: absolute; top: 28px; right: 28px; font-size: 50px; font-weight: 900; color: rgba(27,84,176,0.05); letter-spacing: -0.04em; line-height: 1; }
+.svci { width: 46px; height: 46px; background: var(--blue-l); border: 1px solid var(--bd-b); border-radius: var(--r); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+.svci svg { width: 21px; height: 21px; stroke: var(--blue); stroke-width: 1.75; fill: none; }
+.svct { font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 11px; }
+.svcd { font-size: 13.5px; line-height: 1.8; color: var(--t2); margin-bottom: 26px; }
+.svctags { display: flex; flex-wrap: wrap; gap: 7px; }
+.svctag { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 11px; background: var(--off); border: 1px solid var(--bd); border-radius: 100px; color: var(--t2); }
+
+/* EXECUTION / PROCESS */
+#pr { background: var(--off); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); }
+.prh { display: flex; gap: 80px; align-items: flex-start; margin-bottom: 64px; }
+.prhl { flex: 1.2; }
+.prhr { flex: 1; padding-top: 8px; }
+.prhr p { font-size: 14px; line-height: 1.8; color: var(--t2); }
+.wg { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; background: var(--bd); border: 1px solid var(--bd); border-radius: var(--rl); overflow: hidden; }
+.wc { background: var(--white); padding: 34px 30px; position: relative; transition: background 0.25s; cursor: default; }
+.wc:hover { background: var(--blue-l); }
+.wc:hover .wcnum { color: var(--blue); }
+.wc:hover .wcbar { background: var(--blue); }
+.wcwk { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+.wcnum { font-size: 40px; font-weight: 900; color: var(--light); letter-spacing: -0.04em; line-height: 1; margin-bottom: 14px; transition: color 0.25s; }
+.wcbar { width: 26px; height: 2px; background: var(--mid-gray); border-radius: 1px; margin-bottom: 18px; transition: background 0.25s; }
+.wct { font-size: 14.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 9px; }
+.wcd { font-size: 12.5px; line-height: 1.75; color: var(--t2); margin-bottom: 18px; }
+.wcdels { display: flex; flex-direction: column; gap: 5px; }
+.wcdi { display: flex; align-items: flex-start; gap: 7px; font-size: 11px; font-weight: 600; color: var(--t2); }
+.wcdid { width: 4px; height: 4px; background: var(--blue); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* PROJECTS */
+#pj { background: var(--white); }
+.pjh { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 46px; }
+.pjg { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+.pc { background: var(--white); border: 1.5px solid var(--bd); border-radius: var(--rl); overflow: hidden; transition: box-shadow 0.3s, border-color 0.3s, transform 0.2s; }
+.pc:hover { box-shadow: var(--sh2); border-color: rgba(27,84,176,0.22); transform: translateY(-2px); }
+.pc.ft { grid-column: 1/-1; }
+.psw { overflow: hidden; }
+.pc.ft .psw { height: 310px; }
+.pc:not(.ft) .psw { height: 195px; }
+.pscr { width: 100%; height: 100%; background: var(--navy); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.ptb { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.ptt { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.28); }
+.ptt.on { color: rgba(255,255,255,0.88); }
+.ptdots { display: flex; gap: 5px; margin-left: auto; }
+.ptd { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.14); }
+.pmg { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; }
+.pm { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--r); padding: 10px; }
+.pml { font-size: 8px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 5px; }
+.pmv { font-size: 17px; font-weight: 800; color: rgba(255,255,255,0.9); letter-spacing: -0.02em; }
+.pmg2 { font-size: 8px; font-weight: 700; color: #4ADE80; margin-top: 2px; }
+.pcrow { display: flex; gap: 7px; flex: 1; }
+.pca { flex: 2; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--r); padding: 11px; }
+.pcal { font-size: 8px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 7px; }
+.pdt { flex: 3; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--r); overflow: hidden; }
+.pdtr { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 7px 11px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 8.5px; font-weight: 600; color: rgba(255,255,255,0.45); }
+.pdtr.hd { color: rgba(255,255,255,0.2); font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; }
+.pdtr:last-child { border-bottom: none; }
+.pdb { font-size: 7.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 100px; }
+.pdblv { background: rgba(74,222,128,0.14); color: #4ADE80; }
+.pdbbd { background: rgba(96,165,250,0.14); color: #60A5FA; }
+.pdbrv { background: rgba(251,191,36,0.14); color: #FBBF24; }
+.pinfo { padding: 24px 28px 28px; }
+.pitag { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 7px; }
+.pit { font-size: 17px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 7px; }
+.pid { font-size: 13px; line-height: 1.75; color: var(--t2); }
+/* small proj screens */
+.psms { width: 100%; height: 100%; background: var(--navy); padding: 15px; display: flex; flex-direction: column; gap: 9px; }
+.panodes { display: flex; flex-wrap: wrap; gap: 5px; }
+.pan { font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 9px; border-radius: 100px; }
+.pan-b { background: rgba(96,165,250,0.14); color: #60A5FA; border: 1px solid rgba(96,165,250,0.28); }
+.pan-g { background: rgba(251,191,36,0.11); color: #FBBF24; border: 1px solid rgba(251,191,36,0.28); }
+.pan-gr { background: rgba(74,222,128,0.11); color: #4ADE80; border: 1px solid rgba(74,222,128,0.28); }
+.psmm { display: flex; gap: 7px; }
+.psmmet { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--r); padding: 9px; }
+.psml { font-size: 7.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 4px; }
+.psmv { font-size: 15px; font-weight: 800; color: rgba(255,255,255,0.9); }
+
+/* WHY */
+#wy { background: var(--navy); }
+#wy .stag { color: #60A5FA; }
+#wy .sh { color: var(--white); }
+#wy .ss { color: rgba(255,255,255,0.45); }
+.wyl { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.wypts { margin-top: 50px; display: flex; flex-direction: column; }
+.wyp { display: flex; gap: 22px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.07); align-items: flex-start; }
+.wyp:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+.wypn { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: #60A5FA; min-width: 24px; padding-top: 3px; }
+.wypt { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 5px; }
+.wypd { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.42); }
+.wyp2 {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: var(--rl); padding: 34px; position: relative; overflow: hidden;
+}
+.wyp2::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg,var(--blue),#60A5FA); }
+.wyp2t { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 24px; }
+.wbars { display: flex; flex-direction: column; gap: 13px; margin-bottom: 32px; }
+.wbi {}
+.wbil { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.5); }
+.wbil span:last-child { color: rgba(255,255,255,0.82); font-weight: 700; }
+.wbt { height: 3px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+.wbf { height: 100%; background: linear-gradient(90deg,#60A5FA,var(--blue-b)); border-radius: 2px; transform: scaleX(0); transform-origin: left; animation: fb2 1.5s ease-out forwards; }
+@keyframes fb2 { to { transform: scaleX(1); } }
+.wst { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 12px; }
+.wtags { display: flex; flex-wrap: wrap; gap: 7px; }
+.wtag { font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 13px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 100px; color: rgba(255,255,255,0.42); transition: background 0.2s, color 0.2s, border-color 0.2s; cursor: default; }
+.wtag:hover { background: rgba(96,165,250,0.14); color: #60A5FA; border-color: rgba(96,165,250,0.28); }
+.wtag.a { background: rgba(96,165,250,0.11); border-color: rgba(96,165,250,0.28); color: #60A5FA; }
+
+/* CTA */
+#ct { background: var(--white); padding: 140px 60px; text-align: center; position: relative; overflow: hidden; }
+#ct::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 700px; height: 700px; border-radius: 50%; background: var(--blue-l); opacity: 0.55; pointer-events: none; }
+.cti { position: relative; z-index: 2; }
+.ctt { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 18px; display: block; }
+.cth { font-size: clamp(36px,5vw,60px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--navy); margin-bottom: 18px; }
+.cth em { font-style: normal; color: var(--blue); }
+.cts { font-size: 15px; line-height: 1.8; color: var(--t2); max-width: 450px; margin: 0 auto 48px; }
+.ctbs { display: flex; gap: 13px; justify-content: center; flex-wrap: wrap; }
+.bwa { font-family: var(--f); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: var(--off); border: 1.5px solid var(--bd); padding: 16px 36px; border-radius: var(--r); cursor: pointer; transition: background 0.2s, border-color 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
+.bwa:hover { background: var(--light); border-color: var(--mid-gray); }
+.ctnote { margin-top: 30px; font-size: 12px; color: var(--t3); }
+.ctnote strong { color: var(--t2); font-weight: 700; }
+
+/* FOOTER */
+footer { background: var(--navy); padding: 42px 60px; display: flex; align-items: center; justify-content: space-between; }
+.flogo { font-size: 16px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); }
+.flogo b { color: #60A5FA; }
+.flinks { display: flex; gap: 26px; list-style: none; }
+.flinks a { font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+.flinks a:hover { color: rgba(255,255,255,0.75); }
+.fcopy { font-size: 11px; color: rgba(255,255,255,0.18); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  nav { padding: 0 22px; }
+  .nl { display: none; }
+  #hero { grid-template-columns: 1fr; padding: 120px 22px 60px; gap: 48px; }
+  .hero-bg { display: none; }
+  section { padding: 76px 22px; }
+  .stats { grid-template-columns: repeat(2,1fr); padding: 34px 22px; }
+  .si { padding: 16px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+  .si:last-child { border-bottom: none; }
+  .svi { flex-direction: column; gap: 18px; }
+  .svg { grid-template-columns: 1fr; }
+  .prh { flex-direction: column; gap: 14px; }
+  .wg { grid-template-columns: 1fr 1fr; }
+  .pjg { grid-template-columns: 1fr; }
+  .pc.ft { grid-column: unset; }
+  .pmg { grid-template-columns: repeat(2,1fr); }
+  .wyl { grid-template-columns: 1fr; }
+  .hf1,.hf2 { display: none; }
+  footer { flex-direction: column; gap: 22px; text-align: center; padding: 36px 22px; }
+  .flinks { flex-wrap: wrap; justify-content: center; }
+  .pjh { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+@media (max-width: 580px) {
+  .wg { grid-template-columns: 1fr; }
+  .hh { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mn">
+  <a href="#" class="logo">Techies<b>.</b></a>
+  <ul class="nl">
+    <li><a href="#sv">Services</a></li>
+    <li><a href="#pr">Execution</a></li>
+    <li><a href="#pj">Projects</a></li>
+    <li><a href="#wy">Why Us</a></li>
+  </ul>
+  <a href="#ct" class="nc">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <!-- Arabic-inspired geometric lattice -->
+    <svg viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="lattice" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+          <line x1="30" y1="0" x2="30" y2="60" stroke="#1B54B0" stroke-width="0.8"/>
+          <line x1="0" y1="30" x2="60" y2="30" stroke="#1B54B0" stroke-width="0.8"/>
+          <circle cx="30" cy="30" r="2.5" fill="none" stroke="#1B54B0" stroke-width="0.8"/>
+          <path d="M18 18 L30 6 L42 18 L42 42 L30 54 L18 42 Z" fill="none" stroke="#1B54B0" stroke-width="0.5" opacity="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="600" height="900" fill="url(#lattice)"/>
+    </svg>
+  </div>
+
+  <div class="hl">
+    <div class="hbadge"><div class="bdot"></div>Enterprise Technology · GCC Region</div>
+    <h1 class="hh">Build scalable systems<br>for your <em>business.</em></h1>
+    <p class="hs">AI automation, custom development, and managed services — engineered for enterprises across Saudi Arabia, UAE, and the wider GCC.</p>
+    <div class="hbtns">
+      <a href="#ct" class="bp">Book a Call</a>
+      <a href="#pj" class="bo">View Projects</a>
+    </div>
+    <div class="htrust">
+      <span class="htl">Trusted by</span>
+      <div class="htdiv"></div>
+      <div class="htstats">
+        <div><div class="htsn">80<span>+</span></div><div class="htsl">Projects</div></div>
+        <div><div class="htsn">14<span>+</span></div><div class="htsl">GCC Clients</div></div>
+        <div><div class="htsn">99<span>%</span></div><div class="htsl">Retention</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hr">
+    <div style="position:relative;width:100%;max-width:510px;">
+      <!-- Float 1 -->
+      <div class="hf hf1">
+        <div class="hfl">Automation Rate</div>
+        <div class="hfv">97.4%</div>
+        <div class="hfbar" style="width:97.4%"></div>
+        <div class="hfs">System uptime this month</div>
+      </div>
+      <!-- Main dashboard -->
+      <div class="hdb">
+        <div class="dbtop">
+          <div class="wdots"><div class="wd" style="background:#FF5F57"></div><div class="wd" style="background:#FEBC2E"></div><div class="wd" style="background:#28C840"></div></div>
+          <div class="dtabs"><div class="dtab on">Dashboard</div><div class="dtab">Analytics</div><div class="dtab">Reports</div></div>
+          <div class="dstatus"><div class="dsdot"></div>Live</div>
+        </div>
+        <div class="dbb">
+          <div class="dbm">
+            <div class="dm"><div class="dml">Revenue</div><div class="dmv">4.2M</div><div class="dmg">↑ 18.4%</div></div>
+            <div class="dm"><div class="dml">Users</div><div class="dmv">18.7K</div><div class="dmg">↑ 32%</div></div>
+            <div class="dm"><div class="dml">AI Tasks</div><div class="dmv">94K</div><div class="dmg">↑ Auto</div></div>
+          </div>
+          <div class="dch">
+            <div class="dchl">Monthly Performance</div>
+            <div class="bars">
+              <div class="bar" style="height:42%"></div><div class="bar" style="height:60%"></div>
+              <div class="bar" style="height:37%"></div><div class="bar" style="height:74%"></div>
+              <div class="bar" style="height:53%"></div><div class="bar" style="height:85%"></div>
+              <div class="bar" style="height:63%"></div><div class="bar" style="height:90%"></div>
+              <div class="bar" style="height:70%"></div><div class="bar hi" style="height:100%"></div>
+            </div>
+          </div>
+          <div class="dfl">
+            <div class="dfn">Ingest</div><div class="dfa">→</div>
+            <div class="dfn">Process</div><div class="dfa">→</div>
+            <div class="dfn">AI Model</div><div class="dfa">→</div>
+            <div class="dfn">Deploy</div>
+          </div>
+        </div>
+      </div>
+      <!-- Float 2 -->
+      <div class="hf hf2">
+        <div class="hfl">Latest Deployment</div>
+        <div class="hfv" style="font-size:13px;color:var(--navy)">CRM Platform v4.2</div>
+        <div class="hflive"><div class="hfld"></div>All systems operational</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats">
+  <div class="si"><div class="sn">80<span>+</span></div><div class="sl">Projects Delivered</div></div>
+  <div class="si"><div class="sn">6<span>+</span></div><div class="sl">Years Experience</div></div>
+  <div class="si"><div class="sn">99<span>%</span></div><div class="sl">Client Retention</div></div>
+  <div class="si"><div class="sn">14<span>+</span></div><div class="sl">GCC Clients</div></div>
+</div>
+
+<!-- SHOWCASE STRIP -->
+<div id="sc">
+  <div class="sclbl">Recent Work · Enterprise Builds · Live Systems</div>
+  <div class="sct">
+    <div class="scc"><div class="scn">Enterprise ERP</div><div class="sct2">Operations Hub</div><div class="scbars"><div class="scb" style="height:42%"></div><div class="scb" style="height:68%"></div><div class="scb" style="height:54%"></div><div class="scb" style="height:88%"></div><div class="scb" style="height:64%"></div><div class="scb" style="height:100%"></div></div></div>
+    <div class="scc"><div class="scn">Mobile App</div><div class="sct2">B2C Platform</div><div class="scnodes" style="margin-top:auto"><span class="scnode">iOS</span><span class="scnode">Android</span><span class="scnode">React Native</span><span class="scnode">18K Users</span></div></div>
+    <div class="scc"><div class="scn">AI Automation</div><div class="sct2">Workflow Engine</div><div class="scnodes" style="margin-top:auto"><span class="scnode">Trigger</span><span class="scnode">Filter</span><span class="scnode">AI Node</span><span class="scnode">Action</span><span class="scnode">Notify</span></div></div>
+    <div class="scc"><div class="scn">Fintech</div><div class="sct2">Payment Gateway</div><div class="scbars"><div class="scb" style="height:78%"></div><div class="scb" style="height:58%"></div><div class="scb" style="height:94%"></div><div class="scb" style="height:48%"></div><div class="scb" style="height:68%"></div><div class="scb" style="height:100%"></div></div></div>
+    <div class="scc"><div class="scn">Managed Services</div><div class="sct2">Infra Dashboard</div><div class="scnodes" style="margin-top:auto"><span class="scnode">Cloud</span><span class="scnode">DB</span><span class="scnode">API</span><span class="scnode">CDN</span><span class="scnode">Monitor</span></div></div>
+    <div class="scc"><div class="scn">MVP Build</div><div class="sct2">SaaS Platform</div><div class="scbars"><div class="scb" style="height:50%"></div><div class="scb" style="height:74%"></div><div class="scb" style="height:60%"></div><div class="scb" style="height:100%"></div><div class="scb" style="height:40%"></div><div class="scb" style="height:87%"></div></div></div>
+    <!-- Duplicates for loop -->
+    <div class="scc"><div class="scn">Enterprise ERP</div><div class="sct2">Operations Hub</div><div class="scbars"><div class="scb" style="height:42%"></div><div class="scb" style="height:68%"></div><div class="scb" style="height:54%"></div><div class="scb" style="height:88%"></div><div class="scb" style="height:64%"></div><div class="scb" style="height:100%"></div></div></div>
+    <div class="scc"><div class="scn">Mobile App</div><div class="sct2">B2C Platform</div><div class="scnodes" style="margin-top:auto"><span class="scnode">iOS</span><span class="scnode">Android</span><span class="scnode">React Native</span><span class="scnode">18K Users</span></div></div>
+    <div class="scc"><div class="scn">AI Automation</div><div class="sct2">Workflow Engine</div><div class="scnodes" style="margin-top:auto"><span class="scnode">Trigger</span><span class="scnode">Filter</span><span class="scnode">AI Node</span><span class="scnode">Action</span><span class="scnode">Notify</span></div></div>
+    <div class="scc"><div class="scn">Fintech</div><div class="sct2">Payment Gateway</div><div class="scbars"><div class="scb" style="height:78%"></div><div class="scb" style="height:58%"></div><div class="scb" style="height:94%"></div><div class="scb" style="height:48%"></div><div class="scb" style="height:68%"></div><div class="scb" style="height:100%"></div></div></div>
+    <div class="scc"><div class="scn">Managed Services</div><div class="sct2">Infra Dashboard</div><div class="scnodes" style="margin-top:auto"><span class="scnode">Cloud</span><span class="scnode">DB</span><span class="scnode">API</span><span class="scnode">CDN</span><span class="scnode">Monitor</span></div></div>
+    <div class="scc"><div class="scn">MVP Build</div><div class="sct2">SaaS Platform</div><div class="scbars"><div class="scb" style="height:50%"></div><div class="scb" style="height:74%"></div><div class="scb" style="height:60%"></div><div class="scb" style="height:100%"></div><div class="scb" style="height:40%"></div><div class="scb" style="height:87%"></div></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="sv">
+  <div class="svi">
+    <div class="svi-l">
+      <span class="stag">What We Build</span>
+      <h2 class="sh">End-to-end technology,<br>built to scale.</h2>
+    </div>
+    <div class="svi-r"><p>From a single automation workflow to a full enterprise platform — we architect systems that grow with your business and perform at every stage of your growth.</p></div>
+  </div>
+  <div class="svg">
+    <div class="svc">
+      <span class="svcnum">01</span>
+      <div class="svci"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <h3 class="svct">AI & Automation</h3>
+      <p class="svcd">Intelligent workflows, LLM integrations, and process automation that eliminate repetitive operations and drive efficiency at enterprise scale.</p>
+      <div class="svctags"><span class="svctag">Machine Learning</span><span class="svctag">LLM Integration</span><span class="svctag">Process Automation</span><span class="svctag">Data Pipelines</span></div>
+    </div>
+    <div class="svc">
+      <span class="svcnum">02</span>
+      <div class="svci"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <h3 class="svct">Custom Development</h3>
+      <p class="svcd">Full-stack web and mobile applications built to your exact specification — scalable, maintainable, and enterprise-ready from the first commit.</p>
+      <div class="svctags"><span class="svctag">Web Applications</span><span class="svctag">Mobile Apps</span><span class="svctag">API Development</span><span class="svctag">Integrations</span></div>
+    </div>
+    <div class="svc">
+      <span class="svcnum">03</span>
+      <div class="svci"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <h3 class="svct">Managed Services</h3>
+      <p class="svcd">Ongoing infrastructure management, security monitoring, and 24/7 support — so your systems stay fast, secure, and available around the clock.</p>
+      <div class="svctags"><span class="svctag">Cloud Management</span><span class="svctag">24/7 Monitoring</span><span class="svctag">Security</span><span class="svctag">DevOps</span></div>
+    </div>
+    <div class="svc">
+      <span class="svcnum">04</span>
+      <div class="svci"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3 class="svct">MVP Development</h3>
+      <p class="svcd">Concept to live product in weeks. We scope, design, and ship your minimum viable product with precision — ready for real users and investment.</p>
+      <div class="svctags"><span class="svctag">Rapid Prototyping</span><span class="svctag">Product Strategy</span><span class="svctag">UX Design</span><span class="svctag">Launch-Ready</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTION — WEEK BY WEEK -->
+<section id="pr">
+  <div class="prh">
+    <div class="prhl">
+      <span class="stag">How We Execute</span>
+      <h2 class="sh">Week-by-week.<br>Zero surprises.</h2>
+    </div>
+    <div class="prhr"><p>Every engagement follows a structured, transparent execution model. You know exactly what's being built, when it ships, and what comes next — from kick-off to launch and beyond.</p></div>
+  </div>
+  <div class="wg">
+    <div class="wc">
+      <div class="wcwk">Week 1</div>
+      <div class="wcnum">01</div>
+      <div class="wcbar"></div>
+      <div class="wct">Discovery & Planning</div>
+      <p class="wcd">Deep-dive into your business goals, requirements, and constraints. We don't write code until we fully understand the problem.</p>
+      <div class="wcdels">
+        <div class="wcdi"><div class="wcdid"></div>Requirements document</div>
+        <div class="wcdi"><div class="wcdid"></div>Technical scope</div>
+        <div class="wcdi"><div class="wcdid"></div>Project roadmap</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wcwk">Week 2</div>
+      <div class="wcnum">02</div>
+      <div class="wcbar"></div>
+      <div class="wct">UI/UX & Architecture</div>
+      <p class="wcd">System architecture and UX design defined before development begins. Technology selection and API contracts agreed upfront.</p>
+      <div class="wcdels">
+        <div class="wcdi"><div class="wcdid"></div>UI/UX wireframes</div>
+        <div class="wcdi"><div class="wcdid"></div>Architecture diagram</div>
+        <div class="wcdi"><div class="wcdid"></div>API contracts</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wcwk">Week 3</div>
+      <div class="wcnum">03</div>
+      <div class="wcbar"></div>
+      <div class="wct">Development Sprint</div>
+      <p class="wcd">Agile sprints with complete transparency. Working demos every week — you see progress continuously, not just at the finish line.</p>
+      <div class="wcdels">
+        <div class="wcdi"><div class="wcdid"></div>Core feature builds</div>
+        <div class="wcdi"><div class="wcdid"></div>Weekly demo sessions</div>
+        <div class="wcdi"><div class="wcdid"></div>Integration builds</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wcwk">Week 4</div>
+      <div class="wcnum">04</div>
+      <div class="wcbar"></div>
+      <div class="wct">Testing & Optimization</div>
+      <p class="wcd">Comprehensive QA, performance benchmarking, security review, and load testing before a single user sees the product.</p>
+      <div class="wcdels">
+        <div class="wcdi"><div class="wcdid"></div>QA & bug resolution</div>
+        <div class="wcdi"><div class="wcdid"></div>Performance benchmarks</div>
+        <div class="wcdi"><div class="wcdid"></div>Security audit</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wcwk">Week 5</div>
+      <div class="wcnum">05</div>
+      <div class="wcbar"></div>
+      <div class="wct">Deployment</div>
+      <p class="wcd">Zero-downtime staged rollout. Infrastructure provisioning, CI/CD pipeline, and real-time monitoring live from day one.</p>
+      <div class="wcdels">
+        <div class="wcdi"><div class="wcdid"></div>Production deployment</div>
+        <div class="wcdi"><div class="wcdid"></div>CI/CD pipeline setup</div>
+        <div class="wcdi"><div class="wcdid"></div>Monitoring & alerting</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wcwk">Week 6+</div>
+      <div class="wcnum">06</div>
+      <div class="wcbar"></div>
+      <div class="wct">Scale & Support</div>
+      <p class="wcd">We stay engaged post-launch. Managed support, performance optimisation, and continued iteration as your business grows.</p>
+      <div class="wcdels">
+        <div class="wcdi"><div class="wcdid"></div>Managed ongoing support</div>
+        <div class="wcdi"><div class="wcdid"></div>Performance tuning</div>
+        <div class="wcdi"><div class="wcdid"></div>Feature iteration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="pj">
+  <div class="pjh">
+    <div>
+      <span class="stag">Selected Work</span>
+      <h2 class="sh">Systems built to<br>perform at scale.</h2>
+    </div>
+    <a href="#ct" class="bo">View All Work</a>
+  </div>
+  <div class="pjg">
+    <!-- Featured -->
+    <div class="pc ft">
+      <div class="psw">
+        <div class="pscr">
+          <div class="ptb">
+            <span class="ptt on">Overview</span>
+            <span class="ptt" style="margin-left:10px">Analytics</span>
+            <span class="ptt" style="margin-left:10px">Finance</span>
+            <span class="ptt" style="margin-left:10px">Settings</span>
+            <div class="ptdots"><div class="ptd"></div><div class="ptd"></div><div class="ptd"></div></div>
+          </div>
+          <div class="pmg">
+            <div class="pm"><div class="pml">Revenue</div><div class="pmv">SAR 12.4M</div><div class="pmg2">↑ 24.6%</div></div>
+            <div class="pm"><div class="pml">Orders</div><div class="pmv">34,218</div><div class="pmg2">↑ 18.2%</div></div>
+            <div class="pm"><div class="pml">Customers</div><div class="pmv">8,902</div><div class="pmg2">↑ 41%</div></div>
+            <div class="pm"><div class="pml">Avg. Value</div><div class="pmv">SAR 362</div><div class="pmg2">↑ 5.4%</div></div>
+          </div>
+          <div class="pcrow">
+            <div class="pca">
+              <div class="pcal">Revenue Trend</div>
+              <svg viewBox="0 0 200 44" preserveAspectRatio="none" style="width:100%;height:44px">
+                <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60A5FA" stop-opacity="0.35"/><stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,40 L22,34 L44,37 L66,26 L88,28 L110,18 L132,20 L154,12 L176,8 L200,4 L200,44 L0,44Z" fill="url(#ag)"/>
+                <path d="M0,40 L22,34 L44,37 L66,26 L88,28 L110,18 L132,20 L154,12 L176,8 L200,4" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="pdt">
+              <div class="pdtr hd"><span>Product</span><span>Units</span><span>SAR</span><span>Status</span></div>
+              <div class="pdtr"><span>Enterprise CRM</span><span>142</span><span>4.2M</span><span><span class="pdb pdblv">Live</span></span></div>
+              <div class="pdtr"><span>Analytics Engine</span><span>89</span><span>3.1M</span><span><span class="pdb pdblv">Live</span></span></div>
+              <div class="pdtr"><span>Mobile Platform</span><span>211</span><span>2.8M</span><span><span class="pdb pdbbd">Build</span></span></div>
+              <div class="pdtr"><span>AI Automation</span><span>67</span><span>2.3M</span><span><span class="pdb pdbrv">Review</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pinfo">
+        <div class="pitag">Enterprise · Saudi Arabia</div>
+        <div class="pit">Full-Stack Enterprise Operations Platform</div>
+        <p class="pid">End-to-end business management system for a major Saudi retail group — custom ERP, analytics dashboard, and automated reporting integrated with 3 legacy systems.</p>
+      </div>
+    </div>
+    <!-- AI -->
+    <div class="pc">
+      <div class="psw">
+        <div class="psms">
+          <div class="ptb"><span class="ptt on">AI Pipeline</span><div class="ptdots" style="margin-left:auto"><div class="ptd"></div></div></div>
+          <div class="panodes">
+            <span class="pan pan-b">Data Input</span>
+            <span style="color:rgba(255,255,255,0.2);font-size:11px;display:flex;align-items:center">→</span>
+            <span class="pan pan-b">Preprocess</span>
+            <span style="color:rgba(255,255,255,0.2);font-size:11px;display:flex;align-items:center">→</span>
+            <span class="pan pan-g">AI Model</span>
+            <span style="color:rgba(255,255,255,0.2);font-size:11px;display:flex;align-items:center">→</span>
+            <span class="pan pan-gr">Deployed</span>
+          </div>
+          <div class="psmm">
+            <div class="psmmet"><div class="psml">Accuracy</div><div class="psmv">98.7%</div></div>
+            <div class="psmmet"><div class="psml">Daily Runs</div><div class="psmv">42K</div></div>
+            <div class="psmmet"><div class="psml">Latency</div><div class="psmv">120ms</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="pinfo">
+        <div class="pitag">AI Automation · UAE</div>
+        <div class="pit">Intelligent Document Processing Engine</div>
+        <p class="pid">Custom AI pipeline automating document classification and data extraction for a Dubai financial firm — 42,000 runs daily at 98.7% accuracy.</p>
+      </div>
+    </div>
+    <!-- Mobile -->
+    <div class="pc">
+      <div class="psw">
+        <div class="psms" style="align-items:center;justify-content:center;flex-direction:row;gap:14px">
+          <div style="width:38px;height:66px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:8px;padding:5px"><div style="height:100%;background:rgba(96,165,250,0.25);border-radius:4px"></div></div>
+          <div style="width:52px;height:90px;background:rgba(255,255,255,0.07);border:1px solid rgba(96,165,250,0.3);border-radius:10px;padding:7px;box-shadow:0 0 24px rgba(96,165,250,0.1)">
+            <div style="height:100%;background:var(--blue);border-radius:5px;padding:8px;display:flex;flex-direction:column;gap:4px">
+              <div style="height:5px;background:rgba(255,255,255,0.3);border-radius:2px"></div>
+              <div style="height:4px;background:rgba(255,255,255,0.15);border-radius:2px;width:70%"></div>
+              <div style="height:4px;background:rgba(255,255,255,0.15);border-radius:2px;width:50%"></div>
+              <div style="flex:1;background:rgba(255,255,255,0.08);border-radius:3px;margin-top:3px"></div>
+              <div style="height:13px;background:rgba(255,255,255,0.18);border-radius:3px"></div>
+            </div>
+          </div>
+          <div style="width:38px;height:66px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:8px;padding:5px"><div style="height:100%;background:rgba(96,165,250,0.25);border-radius:4px"></div></div>
+        </div>
+      </div>
+      <div class="pinfo">
+        <div class="pitag">Mobile · B2C · GCC</div>
+        <div class="pit">Cross-Platform Consumer Application</div>
+        <p class="pid">iOS and Android app serving 18,000+ active users across the GCC — real-time sync, offline-first architecture, and sub-200ms response times.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TECHIES -->
+<section id="wy">
+  <div class="wyl">
+    <div>
+      <span class="stag">Why Techies</span>
+      <h2 class="sh">The difference is in<br>the execution.</h2>
+      <p class="ss">Most agencies promise results. We engineer them. Every system we build is designed from day one to scale, survive, and outperform.</p>
+      <div class="wypts">
+        <div class="wyp"><div class="wypn">01</div><div><div class="wypt">Scalable Architecture</div><div class="wypd">Systems designed to handle 10× your current load without a rebuild. We architect for where you're going, not where you are today.</div></div></div>
+        <div class="wyp"><div class="wypn">02</div><div><div class="wypt">Startup Speed, Enterprise Quality</div><div class="wypd">We move fast without cutting corners. Agile execution with the rigour of an enterprise engineering team — predictable delivery, every time.</div></div></div>
+        <div class="wyp"><div class="wypn">03</div><div><div class="wypt">Direct Communication</div><div class="wypd">No account managers, no middlemen. You speak directly to the engineers building your product at every stage.</div></div></div>
+        <div class="wyp"><div class="wypn">04</div><div><div class="wypt">Long-Term Partnership</div><div class="wypd">We don't disappear after launch. Managed support keeps your systems optimised, secure, and evolving with your business.</div></div></div>
+        <div class="wyp"><div class="wypn">05</div><div><div class="wypt">GCC Market Expertise</div><div class="wypd">We understand the Gulf — compliance, local integrations, and the business culture of Saudi Arabia and the UAE. We're not outsiders.</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="wyp2">
+        <div class="wyp2t">Performance Benchmarks</div>
+        <div class="wbars">
+          <div class="wbi"><div class="wbil"><span>On-time delivery</span><span>96%</span></div><div class="wbt"><div class="wbf" style="width:96%;animation-delay:0.1s"></div></div></div>
+          <div class="wbi"><div class="wbil"><span>Client satisfaction</span><span>99%</span></div><div class="wbt"><div class="wbf" style="width:99%;animation-delay:0.25s"></div></div></div>
+          <div class="wbi"><div class="wbil"><span>System uptime (avg)</span><span>99.8%</span></div><div class="wbt"><div class="wbf" style="width:99.8%;animation-delay:0.4s"></div></div></div>
+          <div class="wbi"><div class="wbil"><span>Scope accuracy</span><span>94%</span></div><div class="wbt"><div class="wbf" style="width:94%;animation-delay:0.55s"></div></div></div>
+          <div class="wbi"><div class="wbil"><span>Repeat clients</span><span>88%</span></div><div class="wbt"><div class="wbf" style="width:88%;animation-delay:0.7s"></div></div></div>
+        </div>
+        <div class="wst">Technology Stack</div>
+        <div class="wtags">
+          <span class="wtag a">React</span><span class="wtag a">Node.js</span><span class="wtag a">Python</span>
+          <span class="wtag">Flutter</span><span class="wtag">AWS</span><span class="wtag">OpenAI</span>
+          <span class="wtag">PostgreSQL</span><span class="wtag">Docker</span>
+          <span class="wtag a">Next.js</span><span class="wtag">Redis</span><span class="wtag">Kubernetes</span><span class="wtag">Terraform</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="ct">
+  <div class="cti">
+    <span class="ctt">Ready to Build?</span>
+    <h2 class="cth">Let's build something<br><em>scalable.</em></h2>
+    <p class="cts">Tell us about your project. We'll respond within 24 hours with a clear scope, timeline, and an honest assessment — no sales pitch.</p>
+    <div class="ctbs">
+      <a href="https://cal.com" target="_blank" class="bp" style="font-size:12px;padding:18px 42px">Schedule a Call</a>
+      <a href="https://wa.me/966500000000" target="_blank" class="bwa">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3-8.63 2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17v-.08z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+    <div class="ctnote"><strong>Based in the GCC.</strong> Serving Saudi Arabia, UAE, Qatar, Kuwait, and Bahrain.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Techies<b>.</b>Technologies</div>
+  <ul class="flinks">
+    <li><a href="#sv">Services</a></li>
+    <li><a href="#pj">Work</a></li>
+    <li><a href="mailto:hello@techies.co">hello@techies.co</a></li>
+    <li><a href="https://wa.me/966500000000" target="_blank">WhatsApp</a></li>
+    <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+  </ul>
+  <div class="fcopy">© 2025 Techies Technologies</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mn');
+  window.addEventListener('scroll', () => { nav.classList.toggle('s', window.scrollY > 20); }, {passive:true});
+</script>
+</body>
+</html>
